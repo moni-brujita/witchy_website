@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <!-- ════════════════════════════════════════════════════════
-     VERSION: 2026-11-03 15:30
+     VERSION: 2026-12-02 18:50
      Si estás viendo una copia y no sabes cuál es, busca esta
      fecha. La más nueva es la buena. (Al bajar el archivo
      varias veces quedan index(1).html, index(2).html, etc.)
      ════════════════════════════════════════════════════════ -->
 <meta charset="UTF-8">
-<meta name="version" content="2026-11-03 15:30">
+<meta name="version" content="2026-12-02 18:50">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title translate="no">Monica Mena · Espiritualidad femenina · Ayurveda · Astrología</title>
 <meta name="description" content="Sabiduría antigua para la mujer moderna. Mentoría privada, carta natal, ayurveda y coaching de amor con Monica Mena. Sesiones en línea por Zoom, en español e inglés.">
@@ -447,21 +447,10 @@ section{position:relative;padding:var(--gap) var(--pad) calc(var(--gap) + 16px)}
    vez de estirarse. --n es cuántas caben por fila en cada tamaño. */
 .cards{display:flex;flex-wrap:wrap;gap:var(--cgap);justify-content:center;--n:3;--cgap:16px}
 .cards .card{flex:0 0 calc((100% - (var(--n) - 1) * var(--cgap)) / var(--n));min-width:0}
-/* en pantalla grande los cinco servicios van en una sola fila, por eso
-   esta sección usa un ancho mayor que el resto de la página */
-@media(min-width:1400px){
-  #services .wrap{max-width:min(1560px,94vw)}
-  .cards{--n:5;--cgap:14px}
-  .card{padding:30px 18px 22px}
-  .card h3{font-size:clamp(20px,1.5vw,25px)}
-  .card p{font-size:14px}
-  .card ul{font-size:13.2px}
-  .card ul li{padding-left:17px}
-}
 @media(max-width:1040px){ .cards{--n:2} }
 @media(max-width:680px){  .cards{--n:1} }
 .card{position:relative;background:var(--cream);border:1.5px solid rgba(82,16,47,.22);
-  border-radius:118px 118px 16px 16px;padding:30px 22px 22px;display:flex;flex-direction:column;text-align:center;
+  border-radius:118px 118px 16px 16px;padding:54px 22px 22px;display:flex;flex-direction:column;text-align:center;
   box-shadow:5px 6px 0 rgba(82,16,47,.16);transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s,border-color .3s}
 .card:hover{transform:translate(-3px,-6px);border-color:var(--magenta);box-shadow:9px 12px 0 var(--rasp)}
 .card .em{width:38px;height:38px;margin:0 auto 10px;stroke:var(--magenta);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -477,9 +466,57 @@ section{position:relative;padding:var(--gap) var(--pad) calc(var(--gap) + 16px)}
 .card .price small{display:block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:400}
 .card .go{display:inline-block;margin-top:9px;font-family:var(--label);font-size:14px;letter-spacing:.16em;
   text-transform:uppercase;text-decoration:none;color:var(--magenta);border-bottom:1.5px solid var(--magenta);padding-bottom:2px}
+/* ── LAS CINCO TARJETAS, RENGLÓN POR RENGLÓN ──
+   Cada bloque reserva el alto del más alto de las cinco, así el
+   icono, el título, la línea dorada, la descripción y la primera
+   viñeta arrancan a la misma altura en todas. Los números los pone
+   el JS (nivelarTarjetas) porque dependen de la tipografía, del
+   idioma y del ancho; sin JS, el 0px deja todo como antes y las
+   tarjetas simplemente vuelven a medir lo que mida su contenido.
+   El pie ya se alineaba solo: va con margin-top:auto y las tarjetas
+   de una misma fila se estiran todas al alto de la más alta. */
+#services .card .em{min-height:var(--h-icono,0px);margin-top:var(--h-aire,0px)}
+#services .card h3{min-height:var(--h-titulo,0px)}
+#services .card .dur{min-height:var(--h-dur,0px)}
+#services .card > p:not(.dur){min-height:var(--h-desc,0px)}
+
+/* El bloque reservado es el del texto más largo (el título de Juno
+   mide tres renglones, el de la carta natal uno). Si el texto corto
+   se queda arriba, deja un hueco abajo: la línea dorada de Juno casi
+   tocaba su título y la de la carta natal quedaba a 101px del suyo,
+   que es lo que se veía disparejo aunque los dos empezaran igual.
+   Centrándolo, el aire se reparte arriba y abajo y los cinco se ven
+   equilibrados, sin mover ni un pixel los arranques de la dorada,
+   la descripción ni las viñetas. */
+#services .card h3,
+#services .card > p:not(.dur){display:flex;flex-direction:column;justify-content:center}
+
 .card.flag{border-color:var(--magenta);border-width:2px;background:#FFF0F7}
-.card .ribbon{position:absolute;top:17px;left:50%;transform:translateX(-50%);background:var(--magenta);color:var(--cream);
-  font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 16px;border-radius:999px;white-space:nowrap}
+/* El listón rosa que corona cada tarjeta y dice cuánto dura el
+   servicio. Va absoluto para que quede centrado en el arco sin
+   empujar nada; el hueco se lo hace el padding-top de .card.
+   max-width lo obliga a no desbordarse del arco en las tarjetas
+   angostas, y entonces se encoge la letra en vez de salirse. */
+.card .ribbon{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:var(--magenta);color:var(--cream);
+  font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 15px;border-radius:999px;white-space:nowrap;max-width:calc(100% - 76px);
+  overflow:hidden;text-overflow:ellipsis;z-index:1}
+@media(min-width:1400px){ .card .ribbon{font-size:10.5px;letter-spacing:.1em;padding:4px 12px} }
+
+/* ── LOS CINCO SERVICIOS EN UNA SOLA FILA ──
+   Tiene que ir DESPUÉS de las reglas base de .card: cuando estaba
+   antes, las base lo pisaban y el título salía a 28px en vez de
+   los 23px de este tamaño, que es lo que hacía que "Sacred
+   Partnership" no cupiera en la tarjeta. */
+@media(min-width:1400px){
+  #services .wrap{max-width:min(1560px,94vw)}
+  .cards{--n:5;--cgap:14px}
+  .card{padding:52px 15px 22px}
+  .card h3{font-size:clamp(19px,1.45vw,24px)}
+  .card p{font-size:14px}
+  .card ul{font-size:13.2px}
+  .card ul li{padding-left:17px}
+}
 
 /* ═══════════════ FONDOS DE SECCIÓN ═══════════════
    Una sola receta para todas. Cada sección pone su imagen en --img
@@ -824,23 +861,44 @@ footer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:non
       <p class="lede" style="margin-top:12px" data-en="Everything is 1:1 and online. You leave with the recording and notes you'll actually reopen.">Todo es 1:1, en línea, en español. Sales con la grabación y con notas que sí vas a volver a abrir.</p>
     </div>
     <div class="cards">
+      <!-- ═══ VENUS · nivel I ═══ -->
       <article class="card reveal" data-card="0">
-        <svg class="em" viewBox="0 0 24 24"><path d="M12 21c0-6 3-9 8-10-5-1-8-4-8-10 0 6-3 9-8 10 5 1 8 4 8 10Z"/></svg>
-        <h3 data-en="Life Coaching / Private Mentorship">Coaching de vida / Mentoría privada</h3><p class="dur" data-en="55 min · online via Zoom">55 min · en línea por Zoom</p>
-        <p data-en="A space to slow down, reconnect with yourself, and explore what sits underneath the patterns in your life. This is where we go deep.">Un espacio para bajarle al ritmo, reconectar contigo y explorar lo que hay debajo de los patrones de tu vida. Aquí es donde vamos profundo.</p>
+        <span class="ribbon" data-en="1-month program">1 mes</span>
+        <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.2"/><path d="M12 13.7v7.3M8.6 18h6.8"/></svg>
+        <h3 data-en="Venus:<br>Awakening the Goddess">Venus:<br>Despertar a la Diosa</h3><p class="dur" data-en="Two 75 min calls · online">Dos llamadas de 75 min · en línea</p>
+        <p data-en="For the woman beginning her journey of self-discovery. Level I is the initiation: where you meet yourself for the first time.">Para la mujer que apenas empieza su camino de autoconocimiento. El nivel I es la iniciación: donde te conoces por primera vez.</p>
         <ul>
-          <li data-en="Emotions, relationships, self-love and childhood">Emociones, relaciones, amor propio e infancia</li>
-          <li data-en="Psychology, astrology, meditation and movement">Psicología, astrología, meditación y movimiento</li>
-          <li data-en="Feminine spirituality rooted in ancient practice">Espiritualidad femenina de raíz ancestral</li>
-          <li data-en="A safe space for your wild nature">Un espacio seguro para tu naturaleza salvaje</li>
-          <li data-en="Includes a birth chart reading">Incluye tu lectura de carta natal</li>
+          <li data-en="Personal astrology exploration">Exploración astrológica personal</li>
+          <li data-en="Self-discovery workbook">Cuaderno de autoconocimiento</li>
+          <li data-en="Nervous system foundations">Fundamentos del sistema nervioso</li>
+          <li data-en="Guided meditations">Meditaciones guiadas</li>
+          <li data-en="Ongoing communication via WhatsApp">Acompañamiento continuo por WhatsApp</li>
         </ul>
-        <div class="foot"><p class="price">$95<small>USD</small></p><a href="https://cal.com/moni-brujita/coaching-holistico" class="go" target="_blank" rel="noopener" data-en="Book">Reservar</a></div>
+        <div class="foot"><p class="price">$555<small data-en="USD · full program">USD · programa completo</small></p><a href="#book" class="go" data-en="Apply">Aplicar</a></div>
       </article>
 
+      <!-- ═══ AFRODITA · nivel II ═══ -->
       <article class="card reveal" data-card="1">
-        <svg class="em" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>
-        <h3 data-en="Birth Chart Reading">Lectura de carta natal</h3><p class="dur" data-en="60 min · online via Zoom">60 min · en línea por Zoom</p>
+        <span class="ribbon" data-en="3-month journey">3 meses</span>
+        <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12.4A9 9 0 0 1 19.8 12.4"/><path d="M12 20.4 4.2 12.4M12 20.4 8 11M12 20.4V9.4M12 20.4 16 11M12 20.4l7.8-8"/></svg>
+        <h3 data-en="Aphrodite:<br>Embodying the Goddess">Afrodita:<br>Encarnar a la Diosa</h3><p class="dur" data-en="Weekly sessions · online">Sesiones semanales · en línea</p>
+        <p data-en="A three month journey into the woman you were born to be. Level II is the mentorship: where what you learned starts living in your body.">Un viaje de tres meses hacia la mujer que naciste para ser. El nivel II es la mentoría: donde lo que aprendiste empieza a vivir en tu cuerpo.</p>
+        <ul>
+          <li data-en="Weekly coaching and embodiment sessions">Sesiones semanales de coaching y encarnación</li>
+          <li data-en="Astrology and archetypal self-discovery">Astrología y autoconocimiento arquetípico</li>
+          <li data-en="Menstrual cycle awareness and cyclical living">Conciencia del ciclo menstrual y vida cíclica</li>
+          <li data-en="Somatic practices and guided rituals">Prácticas somáticas y rituales guiados</li>
+          <li data-en="Body Temple Dance and womb portal meditations">Body Temple Dance y meditaciones del portal del útero</li>
+          <li data-en="Graduate rate $1,555 if we have worked together before">Tarifa de egresada: $1,555 si ya trabajamos juntas</li>
+        </ul>
+        <div class="foot"><p class="price">$2,222<small data-en="USD · or 3 payments of $742">USD · o 3 pagos de $742</small></p><a href="#book" class="go" data-en="Apply">Aplicar</a></div>
+      </article>
+
+      <!-- ═══ CARTA NATAL ═══ -->
+      <article class="card reveal" data-card="2">
+        <span class="ribbon" data-en="One-time session">Sesión única</span>
+        <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>
+        <h3 data-en="Birth Chart Reading">Lectura de carta natal</h3><p class="dur" data-en="55 minutes · online">55 minutos · en línea</p>
         <p data-en="A deeper look at your unique energetic blueprint, so you can connect more honestly with yourself.">Una mirada profunda a tu plano energético único, para que conectes contigo con más honestidad.</p>
         <ul>
           <li data-en="Sun, moon, rising, planets and houses">Sol, luna, ascendente, planetas y casas</li>
@@ -848,12 +906,14 @@ footer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:non
           <li data-en="What it means for your relationships">Qué significa para tus relaciones</li>
           <li data-en="For a first reading, or a second opinion">Para una primera lectura o una segunda opinión</li>
         </ul>
-        <div class="foot"><p class="price">$122<small>USD</small></p><a href="https://cal.com/moni-brujita/carta-astral" class="go" target="_blank" rel="noopener" data-en="Book">Reservar</a></div>
+        <div class="foot"><p class="price">$122<small data-en="USD · first reading">USD · primera lectura</small></p><a href="https://cal.com/moni-brujita/carta-astral" class="go" target="_blank" rel="noopener" data-en="Book">Reservar</a></div>
       </article>
 
-      <article class="card reveal" data-card="2">
-        <svg class="em" viewBox="0 0 24 24"><path d="M12 3c5 4 8 7 8 11a8 8 0 0 1-16 0c0-4 3-7 8-11Z"/><path d="M8.5 14c1.5 2 5.5 2 7 0"/></svg>
-        <h3 data-en="Ayurvedic Consultation">Consulta ayurvédica</h3><p class="dur" data-en="60 min · online via Zoom">60 min · en línea por Zoom</p>
+      <!-- ═══ CONSULTA AYURVÉDICA ═══ -->
+      <article class="card reveal" data-card="3">
+        <span class="ribbon" data-en="One-time session">Sesión única</span>
+        <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 4 8 7 8 11a8 8 0 0 1-16 0c0-4 3-7 8-11Z"/><path d="M8.5 14c1.5 2 5.5 2 7 0"/></svg>
+        <h3 data-en="Ayurvedic Consultation">Consulta ayurvédica</h3><p class="dur" data-en="55 minutes · online">55 minutos · en línea</p>
         <p data-en="The ancient medicine of India, built on the elements and the three doshas: vata, pitta and kapha.">La medicina ancestral de la India, basada en los elementos y los tres doshas: vata, pitta y kapha.</p>
         <ul>
           <li data-en="Your constitution, digestion and energy">Tu constitución, digestión y energía</li>
@@ -865,23 +925,11 @@ footer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:non
         <div class="foot"><p class="price">$144<small data-en="USD · first consultation">USD · consulta inicial</small></p><a href="https://cal.com/moni-brujita/ayurveda-consultation" class="go" target="_blank" rel="noopener" data-en="Book">Reservar</a></div>
       </article>
 
-      <article class="card reveal" data-card="3">
-        <svg class="em" viewBox="0 0 24 24"><path d="M16.5 3a9 9 0 1 0 4.5 15.5A9.5 9.5 0 0 1 16.5 3Z"/><path d="M6 5l1 2.6L9.6 8.6 7 9.6 6 12.2 5 9.6 2.4 8.6 5 7.6z"/></svg>
-        <h3 data-en="Sacred Scalp Massage">Masaje sagrado de cabeza</h3><p class="dur" data-en="In person · by appointment">Presencial · con cita</p>
-        <p data-en="Warm oils, slow hands and the ayurvedic head ritual. Somewhere between bodywork and ceremony, for when the thinking needs to stop.">Aceites tibios, manos lentas y el ritual ayurvédico de cabeza. Entre el trabajo corporal y la ceremonia, para cuando la mente necesita parar.</p>
-        <ul>
-          <li data-en="Warm herbal oils chosen for your dosha">Aceites herbales tibios según tu dosha</li>
-          <li data-en="Scalp, neck and shoulders">Cuero cabelludo, cuello y hombros</li>
-          <li data-en="Calms the nervous system and the mind">Calma el sistema nervioso y la mente</li>
-          <li data-en="Traditional Mexican and ayurvedic technique">Técnica tradicional mexicana y ayurvédica</li>
-        </ul>
-        <div class="foot"><p class="price">Consultar<small>Escríbeme</small></p><a href="#book" class="go" data-en="Ask">Consultar</a></div>
-      </article>
-
+      <!-- ═══ JUNO ═══ -->
       <article class="card flag reveal" data-card="4">
-        <span class="ribbon" data-en="10-week program">Programa de 10 semanas</span>
-        <svg class="em" viewBox="0 0 24 24" style="margin-top:12px"><path d="M12 20.5c-4-3.2-8-6-8-10A4 4 0 0 1 12 8a4 4 0 0 1 8 2.5c0 4-4 6.8-8 10Z"/></svg>
-        <h3 data-en="Love Coaching">Coaching de amor</h3><p class="dur" data-en="10 weeks · 55 min a week">10 semanas · 55 min por semana</p>
+        <span class="ribbon" data-en="10-week program">10 semanas</span>
+        <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5c-4-3.2-8-6-8-10A4 4 0 0 1 12 8a4 4 0 0 1 8 2.5c0 4-4 6.8-8 10Z"/></svg>
+        <h3 data-en="Juno:<br>Preparing for Sacred&nbsp;Partnership">Juno:<br>Preparación para la unión&nbsp;sagrada</h3><p class="dur" data-en="55 min a week · online">55 min por semana · en línea</p>
         <p data-en="A container built to prepare you for a conscious relationship, one rooted in self-love, security and awareness.">Un contenedor para prepararte a entrar en una relación consciente, enraizada en el amor propio, la seguridad y la consciencia.</p>
         <ul>
           <li data-en="Your patterns, wounds and relational style">Tus patrones, heridas y estilo relacional</li>
@@ -890,7 +938,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:non
           <li data-en="Falling in love with yourself first">Enamorarte de ti antes que de nadie</li>
           <li data-en="A tested, week-by-week program">Un programa probado, semana a semana</li>
         </ul>
-        <div class="foot"><p class="price">$888<small data-en="USD · full program">USD · programa completo</small></p><a href="https://cal.com/moni-brujita/love-coaching" class="go" target="_blank" rel="noopener" data-en="Apply">Aplicar</a></div>
+        <div class="foot"><p class="price">$1,999<small data-en="USD · full program">USD · programa completo</small></p><a href="https://cal.com/moni-brujita/love-coaching" class="go" target="_blank" rel="noopener" data-en="Apply">Aplicar</a></div>
       </article>
     </div>
   </div>
@@ -1256,17 +1304,19 @@ var ELEMENT_PINK = {fuego:"#FF2E86", tierra:"#C4506E", aire:"#E667C9", agua:"#E0
 var UI = {
   copied:{es:"Texto copiado.",en:"Text copied."},
   soon:{es:"Muy pronto.",en:"Coming soon."},
-  svc:{es:["Coaching de vida / Mentoría privada","Lectura de carta natal","Consulta ayurvédica","Masaje sagrado de cabeza","Coaching de amor (10 semanas)","Todavía no sé"],
-       en:["Life Coaching / Private Mentorship","Birth Chart Reading","Ayurvedic Consultation","Sacred Scalp Massage","Love Coaching (10 weeks)","Not sure yet"]},
+  svc:{es:["Venus: Despertar a la Diosa (1 mes)","Afrodita: Encarnar a la Diosa (3 meses)","Lectura de carta natal","Consulta ayurvédica","Juno: Preparación para la unión sagrada (10 semanas)","Todavía no sé"],
+       en:["Venus: Awakening the Goddess (1 month)","Aphrodite: Embodying the Goddess (3 months)","Birth Chart Reading","Ayurvedic Consultation","Juno: Preparing for Sacred Partnership (10 weeks)","Not sure yet"]},
   /* precios: pesos en español, dólares en inglés.
      El orden es el de las tarjetas (data-card 0 a 4).
      Cambia estos textos cuando ajustes tus tarifas.            */
   /* precios: la misma moneda en los dos idiomas (ella cotiza en USD).
      El orden es el de las tarjetas (data-card 0 a 4). */
-  price:{es:["$95<small>USD</small>","$122<small>USD</small>","$144<small>USD</small>",
-             "Consultar<small>Escríbeme</small>","$888<small>USD</small>"],
-         en:["$95<small>USD</small>","$122<small>USD</small>","$144<small>USD</small>",
-             "Ask<small>Message me</small>","$888<small>USD</small>"]},
+  price:{es:["$555<small>USD · programa completo</small>","$2,222<small>USD · o 3 pagos de $742</small>",
+             "$122<small>USD · primera lectura</small>","$144<small>USD · consulta inicial</small>",
+             "$1,999<small>USD · programa completo</small>"],
+         en:["$555<small>USD · full program</small>","$2,222<small>USD · or 3 payments of $742</small>",
+             "$122<small>USD · first reading</small>","$144<small>USD · first consultation</small>",
+             "$1,999<small>USD · full program</small>"]},
   mailPH:{es:"tu@correo.com",en:"you@email.com"},
   mailYa:{es:"Ese correo ya está en la lista. Nos vemos en la próxima luna.",
           en:"That email is already on the list. See you at the next moon."},
@@ -1524,6 +1574,91 @@ var sel=document.getElementById("f-sign"), svcSel=document.getElementById("f-svc
 
 /* ═════════ 4. IDIOMA ═════════ */
 var chosen = null;
+/* ═════════ NIVELAR LAS TARJETAS DE SERVICIOS ═════════
+   El icono, el título, la línea dorada y la descripción miden
+   distinto en cada tarjeta, así que todo lo de abajo quedaba
+   escalonado. Aquí se mide el más alto de cada bloque y ese alto se
+   reparte a las cinco, de modo que las viñetas empiezan parejas.
+
+   Se mide siempre en limpio: primero se borran los valores
+   anteriores, si no, cada pasada mediría lo que dejó la anterior y
+   las tarjetas irían creciendo solas.
+
+   Cuando las tarjetas van una debajo de otra (teléfono) no hay nada
+   que emparejar y reservar el alto del título más largo sólo dejaría
+   huecos, así que ahí se sueltan los valores y se acabó.          */
+function nivelarTarjetas(){
+  var caja = document.querySelector("#services .cards");
+  if (!caja) return;
+  var tarjetas = caja.querySelectorAll(".card[data-card]");
+  if (tarjetas.length < 2) return;
+
+  var bloques = [[".em","--h-icono"], ["h3","--h-titulo"],
+                 [".dur","--h-dur"],  [":scope > p:not(.dur)","--h-desc"]];
+
+  var soltar = function(){
+    bloques.forEach(function(b){ caja.style.removeProperty(b[1]); });
+    caja.style.removeProperty("--h-aire");
+  };
+  soltar();
+
+  /* ¿están lado a lado o apiladas? Si la segunda empieza más abajo
+     que la primera, van apiladas y no hay fila que emparejar. */
+  if (tarjetas[1].offsetTop > tarjetas[0].offsetTop + 4) return;
+
+  bloques.forEach(function(b){
+    var alto = 0;
+    Array.prototype.forEach.call(tarjetas, function(c){
+      var el = c.querySelector(b[0]);
+      if (el) alto = Math.max(alto, el.getBoundingClientRect().height);
+    });
+    if (alto > 0) caja.style.setProperty(b[1], Math.ceil(alto) + "px");
+  });
+
+  /* ── EL AIRE ALREDEDOR DEL SÍMBOLO ──
+     El bloque del título mide lo que el título más largo, y el texto
+     va centrado dentro. Un título de un renglón deja aire arriba, y
+     ese aire se suma al hueco que se ve entre el símbolo y el texto:
+     arriba del símbolo había 12px fijos y abajo entre 8 y 48, según
+     cuántos renglones ocupara el título de cada tarjeta.
+
+     Aquí se mide ese aire en las cinco, se saca el promedio y se le
+     añade arriba al símbolo, de modo que en la tarjeta típica quede
+     a la misma distancia de la burbuja que del título. El símbolo
+     sigue a la misma altura en todas, que es lo que se pidió antes.
+     Se mide DESPUÉS de fijar los altos de arriba, porque el aire
+     sólo existe una vez que el bloque ya tiene su medida.        */
+  var sumaAire = 0, cuenta = 0;
+  Array.prototype.forEach.call(tarjetas, function(c){
+    var h = c.querySelector("h3");
+    if (!h) return;
+    var rg = document.createRange(); rg.selectNodeContents(h);
+    var lineas = Array.prototype.filter.call(rg.getClientRects(), function(x){ return x.width > 1; });
+    if (!lineas.length) return;
+    var arriba = Math.min.apply(null, lineas.map(function(x){ return x.top; }));
+    sumaAire += arriba - h.getBoundingClientRect().top;
+    cuenta++;
+  });
+  if (cuenta){
+    /* los 4px son los que ya sobraban arriba; el tope evita que en un
+       caso raro el símbolo se despegue demasiado de su burbuja */
+    var extra = Math.round(sumaAire / cuenta) - 4;
+    caja.style.setProperty("--h-aire", Math.max(0, Math.min(44, extra)) + "px");
+  }
+}
+
+(function(){
+  addEventListener("load", nivelarTarjetas);
+  var nt; addEventListener("resize", function(){
+    clearTimeout(nt); nt = setTimeout(nivelarTarjetas, 160);
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ setTimeout(nivelarTarjetas, 80); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(nivelarTarjetas);
+  nivelarTarjetas();
+})();
+
 /* ═════════ CARRUSEL DE TESTIMONIOS ═════════
    Uno a la vez, entrando por la derecha. Se adelanta solo, pero el
    tiempo que se queda cada uno va según lo que mide: el de Bárbara
