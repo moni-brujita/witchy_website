@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <!-- ════════════════════════════════════════════════════════
-     VERSION: 2026-12-02 18:50
+     VERSION: 2026-12-02 19:50
      Si estás viendo una copia y no sabes cuál es, busca esta
      fecha. La más nueva es la buena. (Al bajar el archivo
      varias veces quedan index(1).html, index(2).html, etc.)
      ════════════════════════════════════════════════════════ -->
 <meta charset="UTF-8">
-<meta name="version" content="2026-12-02 18:50">
+<meta name="version" content="2026-12-02 19:50">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title translate="no">Monica Mena · Espiritualidad femenina · Ayurveda · Astrología</title>
 <meta name="description" content="Sabiduría antigua para la mujer moderna. Mentoría privada, carta natal, ayurveda y coaching de amor con Monica Mena. Sesiones en línea por Zoom, en español e inglés.">
@@ -475,21 +475,31 @@ section{position:relative;padding:var(--gap) var(--pad) calc(var(--gap) + 16px)}
    tarjetas simplemente vuelven a medir lo que mida su contenido.
    El pie ya se alineaba solo: va con margin-top:auto y las tarjetas
    de una misma fila se estiran todas al alto de la más alta. */
-#services .card .em{min-height:var(--h-icono,0px);margin-top:var(--h-aire,0px)}
+#services .card .em{min-height:var(--h-icono,0px)}
 #services .card h3{min-height:var(--h-titulo,0px)}
 #services .card .dur{min-height:var(--h-dur,0px)}
 #services .card > p:not(.dur){min-height:var(--h-desc,0px)}
 
-/* El bloque reservado es el del texto más largo (el título de Juno
-   mide tres renglones, el de la carta natal uno). Si el texto corto
-   se queda arriba, deja un hueco abajo: la línea dorada de Juno casi
-   tocaba su título y la de la carta natal quedaba a 101px del suyo,
-   que es lo que se veía disparejo aunque los dos empezaran igual.
-   Centrándolo, el aire se reparte arriba y abajo y los cinco se ven
-   equilibrados, sin mover ni un pixel los arranques de la dorada,
-   la descripción ni las viñetas. */
+/* Cada bloque va centrado dentro del alto que reserva. Y la lista
+   de viñetas también reserva alto (la de Afrodita, que es la más
+   larga): con los cinco bloques midiendo lo mismo en todas las
+   tarjetas, la suma es idéntica y el pie ya no tiene aire que
+   tragarse, que es lo que dejaba ese hueco grande entre la última
+   viñeta y el precio. */
 #services .card h3,
+#services .card .dur,
 #services .card > p:not(.dur){display:flex;flex-direction:column;justify-content:center}
+
+/* Las viñetas van pegadas ARRIBA: la primera de cada tarjeta
+   arranca a la misma altura que las demás. El bloque sigue
+   reservando el alto de la lista más larga (la de Afrodita, siete
+   viñetas), así que en las listas cortas el aire que sobra se queda
+   debajo, entre la última viñeta y el precio. Es el precio de que
+   las primeras viñetas queden parejas: con listas de cuatro a siete
+   viñetas, o se alinean arriba o se cierra el hueco de abajo, pero
+   no las dos cosas a la vez. */
+#services .card ul{min-height:var(--h-lista,0px);
+  display:flex;flex-direction:column;justify-content:flex-start}
 
 .card.flag{border-color:var(--magenta);border-width:2px;background:#FFF0F7}
 /* El listón rosa que corona cada tarjeta y dice cuánto dura el
@@ -862,7 +872,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:non
     </div>
     <div class="cards">
       <!-- ═══ VENUS · nivel I ═══ -->
-      <article class="card reveal" data-card="0">
+      <article class="card flag reveal" data-card="0">
         <span class="ribbon" data-en="1-month program">1 mes</span>
         <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.2"/><path d="M12 13.7v7.3M8.6 18h6.8"/></svg>
         <h3 data-en="Venus:<br>Awakening the Goddess">Venus:<br>Despertar a la Diosa</h3><p class="dur" data-en="Two 75 min calls · online">Dos llamadas de 75 min · en línea</p>
@@ -895,7 +905,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:non
       </article>
 
       <!-- ═══ CARTA NATAL ═══ -->
-      <article class="card reveal" data-card="2">
+      <article class="card flag reveal" data-card="2">
         <span class="ribbon" data-en="One-time session">Sesión única</span>
         <svg class="em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>
         <h3 data-en="Birth Chart Reading">Lectura de carta natal</h3><p class="dur" data-en="55 minutes · online">55 minutos · en línea</p>
@@ -1594,11 +1604,11 @@ function nivelarTarjetas(){
   if (tarjetas.length < 2) return;
 
   var bloques = [[".em","--h-icono"], ["h3","--h-titulo"],
-                 [".dur","--h-dur"],  [":scope > p:not(.dur)","--h-desc"]];
+                 [".dur","--h-dur"],  [":scope > p:not(.dur)","--h-desc"],
+                 ["ul","--h-lista"]];
 
   var soltar = function(){
     bloques.forEach(function(b){ caja.style.removeProperty(b[1]); });
-    caja.style.removeProperty("--h-aire");
   };
   soltar();
 
@@ -1615,36 +1625,6 @@ function nivelarTarjetas(){
     if (alto > 0) caja.style.setProperty(b[1], Math.ceil(alto) + "px");
   });
 
-  /* ── EL AIRE ALREDEDOR DEL SÍMBOLO ──
-     El bloque del título mide lo que el título más largo, y el texto
-     va centrado dentro. Un título de un renglón deja aire arriba, y
-     ese aire se suma al hueco que se ve entre el símbolo y el texto:
-     arriba del símbolo había 12px fijos y abajo entre 8 y 48, según
-     cuántos renglones ocupara el título de cada tarjeta.
-
-     Aquí se mide ese aire en las cinco, se saca el promedio y se le
-     añade arriba al símbolo, de modo que en la tarjeta típica quede
-     a la misma distancia de la burbuja que del título. El símbolo
-     sigue a la misma altura en todas, que es lo que se pidió antes.
-     Se mide DESPUÉS de fijar los altos de arriba, porque el aire
-     sólo existe una vez que el bloque ya tiene su medida.        */
-  var sumaAire = 0, cuenta = 0;
-  Array.prototype.forEach.call(tarjetas, function(c){
-    var h = c.querySelector("h3");
-    if (!h) return;
-    var rg = document.createRange(); rg.selectNodeContents(h);
-    var lineas = Array.prototype.filter.call(rg.getClientRects(), function(x){ return x.width > 1; });
-    if (!lineas.length) return;
-    var arriba = Math.min.apply(null, lineas.map(function(x){ return x.top; }));
-    sumaAire += arriba - h.getBoundingClientRect().top;
-    cuenta++;
-  });
-  if (cuenta){
-    /* los 4px son los que ya sobraban arriba; el tope evita que en un
-       caso raro el símbolo se despegue demasiado de su burbuja */
-    var extra = Math.round(sumaAire / cuenta) - 4;
-    caja.style.setProperty("--h-aire", Math.max(0, Math.min(44, extra)) + "px");
-  }
 }
 
 (function(){
@@ -1844,7 +1824,12 @@ function setLang(l){
   /* selects */
   sel.innerHTML = '<option value="">—</option>' + SIGNS.map(function(s){
     return '<option value="'+T(s.n)+'">'+T(s.n)+'</option>'; }).join("");
-  svcSel.innerHTML = T(UI.svc).map(function(v){ return '<option>'+v+'</option>'; }).join("");
+  /* Arranca sin nada elegido, igual que el signo: si no, el formulario
+     salía con "Venus" puesto de fábrica y llegaba esa respuesta aunque
+     la persona nunca tocara el menú. Vacío se guarda como null, y
+     "Todavía no sé" sigue estando para quien sí quiera decirlo. */
+  svcSel.innerHTML = '<option value="">—</option>' +
+    T(UI.svc).map(function(v){ return '<option>'+v+'</option>'; }).join("");
   /* testimonios: se vuelven a escribir en el idioma nuevo y el
      carrusel se queda en el mismo que se estaba leyendo */
   pintarTesti();
